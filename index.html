@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЧистоДом — уборка квартир и домов</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1115;--card:#171a21;--line:#242936;--accent:#ff6b2c;--text:#f3f4f6;--muted:#9ca3af;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}fieldset{min-inline-size:0;margin:0;padding:0;border:0}legend{margin-bottom:.65rem;padding:0;font-weight:700}h1,h2,h3,p{margin:0}h2{font-size:clamp(1.75rem,4vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:.4rem 0 1.4rem}h3{line-height:1.25} :focus-visible{outline:2px solid var(--accent);outline-offset:4px}section{scroll-margin-top:1.5rem}
+.wrap{width:min(1200px,calc(100% - 2.5rem));margin-inline:auto}.bar,.actions,.facts,.choices{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}.bar{justify-content:space-between;min-height:76px;padding-block:.65rem}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:clamp(.7rem,2.5vw,2rem);color:var(--muted);flex-wrap:wrap}nav a:hover,.brand span,.eyebrow,.saving{color:var(--accent)}.brand{font-size:1.35rem;font-weight:850;letter-spacing:-.06em}.btn,.choice{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:.55rem .9rem;border:1px solid var(--line);border-radius:.75rem;background:var(--card);color:var(--text);font-weight:700}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}.btn:hover,.choice:hover{border-color:var(--accent)}.btn.primary:hover{filter:brightness(1.1)}
+.hero{padding:clamp(3rem,8vw,7rem) 0 clamp(3rem,6vw,5rem);background:radial-gradient(ellipse at 86% 28%,#ff6b2c24 0%,transparent 48%),linear-gradient(145deg,#151823,transparent 65%)}.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero h1{font-size:clamp(2.05rem,5.7vw,5rem);letter-spacing:-.055em;line-height:1.04;margin:.65rem 0 1.35rem}.hero h1 span{display:block}.facts{list-style:none;padding:0;margin:0 0 1.55rem;color:var(--muted);gap:.35rem 1.15rem}.facts li::before{content:'•';color:var(--accent);margin-right:.4rem}.section{padding:clamp(2rem,5vw,4rem) 0}.card{background:var(--card);border:1px solid var(--line);border-radius:1.15rem;padding:clamp(1rem,2.3vw,1.6rem)}.calc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem;align-items:start}.stack{display:grid;gap:1.4rem}.split,.extras,.fields,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.choice{position:relative;background:var(--bg);font-weight:600}.choice:has(input:checked),.extra:has(input:checked),.choice[aria-selected=true]{border-color:var(--accent);background:#ff6b2c12}.choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}.choice input{position:absolute;inline-size:1px;block-size:1px;opacity:0}.choice small,.extra small{display:block;color:var(--muted)}.choices label,.extra{cursor:pointer}.range-title{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}.range{width:100%;margin:.65rem 0 0;accent-color:var(--accent)}.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}.extra{display:flex;align-items:flex-start;gap:.6rem;padding:.7rem;border:1px solid var(--line);border-radius:.75rem;background:var(--bg)}.extra input{accent-color:var(--accent);margin:.32rem 0 0;flex:none}.extra strong{display:block;line-height:1.25}.extra small{margin-top:.2rem}.cost{font-size:.82rem}.total{position:sticky;top:1rem}.total dl{margin:1rem 0}.total dl div{display:flex;justify-content:space-between;gap:.75rem;margin:.4rem 0}.total dt,.muted{color:var(--muted)}.total dd{margin:0;text-align:right}.total-main{border-top:1px solid var(--line);padding-top:.65rem;margin-top:.65rem!important;align-items:baseline}.total-main dd{font-weight:850;font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.04em}.total .btn{margin-top:1rem;width:100%}.zones{margin-bottom:1rem}.jobs{margin:0;padding-left:1.2rem}.jobs li::marker{color:var(--accent)}.steps{grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0}.steps p{margin-top:.45rem;color:var(--muted)}.step-no{color:var(--accent);font-weight:800;display:block;margin-bottom:.45rem}.fields label{display:grid;gap:.35rem;font-weight:700}.fields input,.fields textarea{width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid var(--line);border-radius:.65rem;background:var(--bg);color:var(--text)}.fields textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}.form-note{min-height:1.55em;color:var(--muted)}footer{padding:1.5rem 0;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:850px){.calc{grid-template-columns:1fr}.total{position:static}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{width:calc(100% - 1.5rem)}nav{order:3;width:100%}.split,.extras,.fields{grid-template-columns:1fr}.hero h1 span{display:inline}}@media(max-width:390px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#top"></a><nav aria-label="Навигация"><a href="#calculator">Калькулятор</a><a href="#included">Что входит</a><a href="#steps">Этапы</a></nav><a class="btn primary" href="#booking">Записаться</a></div></header>
+<main id="top">
+  <section class="hero"><div class="wrap"><p class="eyebrow">Клининг квартир и домов</p><h1><span>Уборка квартиры</span> <span>с точным расчётом цены</span></h1><ul class="facts"><li>Свои средства и техника</li><li>Оплата после приёмки</li><li>Можем выехать в день заявки</li></ul><div class="actions"><a class="btn primary" href="#calculator">Рассчитать цену</a><a class="btn" href="#included">Что входит в уборку</a></div></div></section>
+  <section class="section wrap" id="calculator"><p class="eyebrow">Цена заранее</p><h2>Калькулятор уборки</h2><div class="calc">
+    <div class="card stack" id="options">
+      <fieldset><legend>Тип уборки</legend><div class="choices" id="types"></div></fieldset>
+      <div class="split"><div><label class="range-title" for="area">Площадь квартиры <output id="area-value" for="area"></output></label><input class="range" id="area" type="range"><div class="range-ends" aria-hidden="true"></div></div><fieldset><legend>Санузлы</legend><div class="choices" id="baths"></div><small class="muted" id="bath-note"></small><div id="bath-more" hidden><label for="bath-count">Точное количество</label> <input id="bath-count" type="number" min="3" step="1" value="3" style="width:5rem"></div></fieldset></div>
+      <fieldset><legend>График</legend><div class="choices" id="schedules"></div></fieldset>
+      <fieldset><legend>Дополнительно</legend><div class="extras" id="extras"></div></fieldset>
+    </div>
+    <aside class="card total" aria-labelledby="total-title"><h3 id="total-title">Ваш расчёт</h3><div aria-live="polite" aria-atomic="true" id="estimate"></div><p class="muted">Время ориентировочное и зависит от состояния квартиры.</p><a class="btn primary" href="#booking">Записаться с расчётом</a></aside>
+  </div></section>
+  <section class="section wrap" id="included"><p class="eyebrow">Чек-лист</p><h2>Что входит</h2><div class="card"><div class="choices zones" id="zones" role="tablist" aria-label="Зоны уборки"></div><div id="zone-panel" role="tabpanel" tabindex="0"><ul class="jobs" id="jobs"></ul></div></div></section>
+  <section class="section wrap" id="steps"><p class="eyebrow">От заявки до приёмки</p><h2>Как всё проходит</h2><ol class="steps" id="step-list"></ol></section>
+  <section class="section wrap" id="booking"><p class="eyebrow">Запись</p><h2>Договоримся об уборке</h2><form class="card stack" id="request"><div class="fields">
+    <label>Имя<input name="name" autocomplete="name" required></label><label>Телефон или Telegram<input name="contact" placeholder="+7… или @username" required></label>
+    <label>Желаемый день<input name="day" type="date" required></label><label>Адрес или район<input name="address" required></label>
+    <label class="wide">Комментарий<textarea name="comment" placeholder="Например, как попасть в подъезд"></textarea></label>
+  </div><div class="actions"><button class="btn primary" type="submit">Открыть заявку в Telegram</button><button class="btn" id="copy" type="button">Скопировать заявку</button></div><label class="fields" id="copy-fallback" hidden style="display:none">Текст заявки для ручного копирования<textarea readonly></textarea></label><p class="form-note" id="form-note" role="status" aria-live="polite"></p></form></section>
+</main>
+<footer><div class="wrap" id="footer-name"></div></footer>
+<script>
+const CONFIG = {
+  name: 'ЧистоДом', telegram: 't3ttch1', roundTo: 100,
+  area: { min: 25, max: 150, step: 5, value: 50 },
+  types: [
+    { name: 'Поддерживающая', rate: 90, minutesPerMeter: 2.4 },
+    { name: 'Генеральная', rate: 140, minutesPerMeter: 3.6 },
+    { name: 'После ремонта', rate: 190, minutesPerMeter: 4.8 }
+  ],
+  baths: { choices: ['1', '2', '3+'], extraRate: 1200, extraMinutes: 30 },
+  schedules: [
+    { name: 'Разовая', discount: 0 }, { name: 'Раз в 2 недели', discount: 10 }, { name: 'Раз в неделю', discount: 15 }
+  ],
+  extras: [
+    { name: 'Мытьё окон', detail: 'Стёкла, рамы и подоконник одного окна.', price: 900, minutes: 30 },
+    { name: 'Духовка внутри', detail: 'Убираем жир со стенок и решёток.', price: 750, minutes: 35 },
+    { name: 'Холодильник внутри', detail: 'Протираем пустые полки и ящики.', price: 700, minutes: 30 },
+    { name: 'Глажка белья', detail: 'Гладим вещи в течение часа.', price: 850, minutes: 60 },
+    { name: 'Балкон', detail: 'Моем пол и протираем доступные поверхности.', price: 950, minutes: 35 },
+    { name: 'Уборка после животных', detail: 'Собираем шерсть с пола и мягкой мебели.', price: 800, minutes: 30 }
+  ],
+  zones: [
+    { name: 'Комнаты', jobs: ['Пылесосим и моем пол.', 'Вытираем пыль с доступных поверхностей.', 'Протираем зеркала, ручки и выключатели.'] },
+    { name: 'Кухня', jobs: ['Моем столешницу, фартук и раковину.', 'Протираем фасады и технику снаружи.', 'Моем пол и выносим мусор.'] },
+    { name: 'Санузел', jobs: ['Моем унитаз, раковину и ванну или душ.', 'Протираем смесители и зеркала.', 'Моем пол и протираем плитку в зоне брызг.'] }
+  ],
+  steps: [
+    { name: 'Заявка', detail: 'Сверяем расчёт и договариваемся о времени.' },
+    { name: 'Приезд бригады', detail: 'Привозим свои средства, технику и инвентарь.' },
+    { name: 'Уборка по чек-листу', detail: 'Проходим по зонам и выполняем выбранные допуслуги.' },
+    { name: 'Приёмка и оплата', detail: 'Вы проверяете результат и только потом платите.' }
+  ]
+};
+
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat('ru-RU');
+const money = value => `${number.format(value)} ₽`;
+const duration = minutes => [Math.floor(minutes / 60) ? `${number.format(Math.floor(minutes / 60))} ч` : '', minutes % 60 ? `${minutes % 60} мин` : ''].filter(Boolean).join(' ');
+const area = byId('area'), bathCount = byId('bath-count'), form = byId('request');
+const note = byId('form-note'), fallback = byId('copy-fallback');
+const choices = (id, name, items) => {
+  byId(id).innerHTML = items.map(({ label, detail }, index) => `<label class="choice"><input type="radio" name="${name}" value="${index}" ${index === 0 ? 'checked' : ''}><span>${label}${detail ? `<small>${detail}</small>` : ''}</span></label>`).join('');
+};
+
+document.querySelector('.brand').textContent = CONFIG.name;
+byId('footer-name').textContent = CONFIG.name;
+document.title = `${CONFIG.name} — уборка квартир и домов`;
+Object.assign(area, CONFIG.area);
+document.querySelector('.range-ends').innerHTML = `<span>${area.min} м²</span><span>${area.max} м²</span>`;
+choices('types', 'type', CONFIG.types.map(type => ({ label: type.name, detail: `${money(type.rate)}/м²` })));
+choices('baths', 'bath', CONFIG.baths.choices.map(label => ({ label })));
+byId('bath-note').textContent = `Первый включён, каждый следующий +${money(CONFIG.baths.extraRate)}`;
+choices('schedules', 'schedule', CONFIG.schedules.map(schedule => ({ label: schedule.name, detail: schedule.discount ? `−${schedule.discount}%` : 'Без скидки' })));
+byId('extras').innerHTML = CONFIG.extras.map((extra, index) => `<label class="extra"><input type="checkbox" name="extra" value="${index}"><span><strong>${extra.name}</strong><small>${extra.detail}</small><small class="cost">${money(extra.price)} · ${duration(extra.minutes)}</small></span></label>`).join('');
+byId('step-list').innerHTML = CONFIG.steps.map((step, index) => `<li class="card"><span class="step-no">0${index + 1}</span><h3>${step.name}</h3><p>${step.detail}</p></li>`).join('');
+
+const tablist = byId('zones');
+tablist.innerHTML = CONFIG.zones.map((zone, index) => `<button class="choice" type="button" role="tab" id="zone-${index}" aria-controls="zone-panel">${zone.name}</button>`).join('');
+const tabs = [...tablist.children];
+function selectZone(index, focus = false) {
+  tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+  byId('zone-panel').setAttribute('aria-labelledby', tabs[index].id);
+  byId('jobs').innerHTML = CONFIG.zones[index].jobs.map(job => `<li>${job}</li>`).join('');
+  if (focus) tabs[index].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectZone(index));
+  tab.addEventListener('keydown', event => {
+    const targets = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    selectZone(targets[event.key], true);
+  });
+});
+selectZone(0);
+
+const selected = name => Number(document.querySelector(`input[name="${name}"]:checked`)?.value ?? 0);
+function calculate() {
+  const type = CONFIG.types[selected('type')], schedule = CONFIG.schedules[selected('schedule')];
+  const meters = area.valueAsNumber || CONFIG.area.value;
+  const bathChoice = selected('bath');
+  const minimum = Number(bathCount.min);
+  const rawCount = bathCount.valueAsNumber;
+  const count = bathChoice < minimum - 1 ? bathChoice + 1 : Math.max(minimum, Number.isSafeInteger(rawCount) && rawCount <= 999 ? rawCount : minimum);
+  const extraBaths = count - 1;
+  const extras = [...document.querySelectorAll('input[name="extra"]:checked')].map(input => CONFIG.extras[Number(input.value)]);
+  const base = meters * type.rate, bathPrice = extraBaths * CONFIG.baths.extraRate;
+  const subtotal = base + bathPrice + extras.reduce((sum, extra) => sum + extra.price, 0);
+  const discounted = subtotal * (100 - schedule.discount) / 100;
+  const total = Math.round(discounted / CONFIG.roundTo) * CONFIG.roundTo;
+  const minutes = meters * type.minutesPerMeter + extraBaths * CONFIG.baths.extraMinutes + extras.reduce((sum, extra) => sum + extra.minutes, 0);
+  return { type, schedule, meters, count, base, bathPrice, extras, subtotal, total, saving: Math.max(0, subtotal - total), time: duration(Math.ceil(minutes / 5) * 5) };
+}
+function update() {
+  const { meters, subtotal, saving, total, time } = calculate();
+  byId('bath-more').hidden = selected('bath') < Number(bathCount.min) - 1;
+  byId('area-value').value = `${meters} м²`;
+  const html = `<dl><div><dt>Без скидки</dt><dd>${money(subtotal)}</dd></div><div><dt>Экономия</dt><dd class="saving">${money(saving)}</dd></div><div class="total-main"><dt>Итого</dt><dd>${money(total)}</dd></div><div><dt>Время работы</dt><dd>≈ ${time}</dd></div></dl>`;
+  const estimate = byId('estimate');
+  if (estimate.dataset.rendered !== html) { estimate.innerHTML = html; estimate.dataset.rendered = html; }
+}
+bathCount.max = 999;
+bathCount.addEventListener('change', () => { if (!bathCount.validity.valid || !bathCount.value) bathCount.value = calculate().count; });
+byId('options').addEventListener('input', update);
+byId('options').addEventListener('change', update);
+update();
+
+function requestText() {
+  for (const input of form.querySelectorAll('[required]')) input.setCustomValidity(input.value.trim() ? '' : 'Заполните это поле.');
+  if (!form.reportValidity()) return '';
+  const data = new FormData(form), get = key => String(data.get(key) ?? '').trim();
+  const r = calculate();
+  return [
+    `Заявка — ${CONFIG.name}`, `Имя: ${get('name')}`, `Контакт: ${get('contact')}`,
+    `Желаемый день: ${get('day').split('-').reverse().join('.')}`, `Адрес или район: ${get('address')}`, `Комментарий: ${get('comment') || '—'}`, '',
+    `Тип: ${r.type.name}`, `Площадь: ${r.meters} м² × ${money(r.type.rate)}/м² = ${money(r.base)}`,
+    `Санузлы: ${r.count}; доплата: ${money(r.bathPrice)}`, `График: ${r.schedule.name} (скидка ${r.schedule.discount}%)`,
+    `Допуслуги: ${r.extras.length ? r.extras.map(extra => `${extra.name} — ${money(extra.price)}, ${duration(extra.minutes)}`).join('; ') : 'нет'}`,
+    `Без скидки: ${money(r.subtotal)}`, `Экономия: ${money(r.saving)}`, `Итог: ${money(r.total)}`, `Время работы: ≈ ${r.time}`
+  ].join('\n');
+}
+form.addEventListener('input', event => { event.target.setCustomValidity?.(''); note.textContent = ''; fallback.style.display = 'none'; fallback.hidden = true; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const text = requestText();
+  if (text) location.href = `https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(text)}`;
+});
+byId('copy').addEventListener('click', async () => {
+  const text = requestText();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    fallback.style.display = 'none'; fallback.hidden = true;
+    note.textContent = 'Заявка скопирована.';
+  } catch {
+    fallback.hidden = false; fallback.style.display = 'grid';
+    const field = fallback.querySelector('textarea');
+    field.value = text;
+    field.focus(); field.select();
+    note.textContent = 'Текст выделен. Нажмите Ctrl+C или выберите «Копировать».';
+  }
+});
+</script>
+</body>
+</html>
